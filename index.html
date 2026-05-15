@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volkswagen Sport Club</title>
+    <style>
+        :root {
+            --fondo: #0f172a;
+            --primario: #0f4c81;
+            --secundario: #6b7b8c;
+            --texto: #edf2f7;
+            --card: rgba(255, 255, 255, 0.07);
+            --acento: #38bdf8;
+            --resalte: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 1), rgba(15, 23, 42, 0.98) 30%, #020617 100%);
+            color: var(--texto);
+        }
+
+        header {
+            padding: 48px 24px 32px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(15, 76, 129, 0.92), transparent 60%);
+        }
+
+        header h1 {
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            color: var(--acento);
+        }
+
+        header p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 28px 24px 64px;
+        }
+
+        .hero-banner {
+            position: relative;
+            margin-top: 32px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.95);
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            color: var(--texto);
+            text-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-text h2 {
+            font-size: clamp(2rem, 3vw, 3.2rem);
+            margin-bottom: 12px;
+        }
+
+        .hero-text span {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.18);
+            color: var(--acento);
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(12px);
+        }
+
+        .card h3 {
+            margin-bottom: 14px;
+            color: var(--primario);
+            font-size: 1.5rem;
+        }
+
+        .card p,
+        .card li {
+            color: #d6d7dd;
+        }
+
+        .features {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 22px;
+            border-radius: 22px;
+            background: rgba(8, 18, 41, 0.9);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+        .feature-item strong {
+            color: var(--acento);
+            font-size: 1.1rem;
+        }
+
+        .model-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            margin-top: 24px;
+        }
+
+        .model-card {
+            overflow: hidden;
+            border-radius: 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            background: #090b14;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .model-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .model-card .model-body {
+            padding: 24px;
+        }
+
+        .model-card h4 {
+            margin-bottom: 10px;
+            color: var(--texto);
+        }
+
+        .model-card small {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #94a3b8;
+        }
+
+        .model-card p {
+            margin-bottom: 18px;
+        }
+
+        .model-specs {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .model-specs span {
+            display: block;
+            color: #cbd5e1;
+        }
+
+        footer {
+            margin-top: 56px;
+            padding: 32px 16px 16px;
+            text-align: center;
+            color: #94a3b8;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: #dbeafe;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+        }
+
+        @media (max-width: 680px) {
+            .hero-text h2 {
+                font-size: 2.2rem;
+            }
+
+            .model-card img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Volkswagen Sport Club</h1>
+        <p>Explora los carros deportivos Volkswagen que combinan potencia, estilo y tecnología alemana con diseño moderno.</p>
+    </header>
+
+    <main class="container">
+        <section class="hero-banner">
+            <img src="https://images.unsplash.com/photo-1549921296-3a2e6041d2ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" alt="Volkswagen deportivo en carretera">
+            <div class="hero-text">
+                <h2>Velocidad, lujo y herencia Volkswagen</h2>
+                <span>Carros deportivos con alma de ingeniería</span>
+            </div>
+        </section>
+
+        <section class="grid features">
+            <div class="feature-item">
+                <strong>Rendimiento icónico</strong>
+                <p>Desde el Golf GTI hasta el Golf R, cada Volkswagen deportivo entrega aceleración precisa, tracción superior y dinámica de manejo emocionante.</p>
+            </div>
+            <div class="feature-item">
+                <strong>Diseño agresivo</strong>
+                <p>Estilo atlético, faros LED afilados y líneas musculosas que destacan tanto en la ciudad como en la pista.</p>
+            </div>
+            <div class="feature-item">
+                <strong>Conectividad inteligente</strong>
+                <p>Cabinas digitales con pantalla táctil, asistentes de conducción y experiencia interior orientada al piloto.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Por qué Volkswagen es una referencia en deportivos</h3>
+            <p>Volkswagen combina tradición de ingeniería alemana con tecnología moderna para crear deportivos accesibles y emocionantes. Su legado incluye modelos legendarios que han marcado historia en rutas, pistas y colecciones.</p>
+        </section>
+
+        <section class="card">
+            <h3>Modelos destacados</h3>
+            <div class="model-grid">
+                <article class="model-card">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Volkswagen Golf GTI">
+                    <div class="model-body">
+                        <h4>Golf GTI</h4>
+                        <small>El deportivo icónico de Volkswagen</small>
+                        <p>Motor turbo 2.0 TSI, tracción delantera y un equilibrio perfecto entre confort y deportividad.</p>
+                        <div class="model-specs">
+                            <span><strong>Potencia:</strong> 245 hp</span>
+                            <span><strong>0-100 km/h:</strong> 6.4 s</span>
+                            <span><strong>Transmisión:</strong> DSG de 7 velocidades</span>
+                            <span><strong>Interior:</strong> Digital cockpit y asientos deportivos</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="model-card">
+                    <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Volkswagen Golf R">
+                    <div class="model-body">
+                        <h4>Golf R</h4>
+                        <small>El GTI llevado al máximo nivel</small>
+                        <p>Tracción total 4MOTION, diferencial electrónico y aceleración explosiva sin perder versatilidad.</p>
+                        <div class="model-specs">
+                            <span><strong>Potencia:</strong> 320 hp</span>
+                            <span><strong>0-100 km/h:</strong> 4.7 s</span>
+                            <span><strong>Modo pista:</strong> Performance</span>
+                            <span><strong>Diseño:</strong> Detalles en azul R y escape doble</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="model-card">
+                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Volkswagen Arteon R">
+                    <div class="model-body">
+                        <h4>Arteon R</h4>
+                        <small>Elegancia deportiva con presencia de lujo</small>
+                        <p>Un coupé de cuatro puertas que combina potencia y comodidad, con un estilo refinado y rendimiento contundente.</p>
+                        <div class="model-specs">
+                            <span><strong>Potencia:</strong> 320 hp</span>
+                            <span><strong>Tracción:</strong> 4MOTION</span>
+                            <span><strong>Sistema:</strong> Infotainment avanzado</span>
+                            <span><strong>Frenos:</strong> Performance R</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Pasión por la conducción</h3>
+            <p>Volkswagen ofrece carros deportivos para quienes buscan una experiencia de manejo emocionante sin sacrificar sofisticación. Cada modelo está pensado para dar confianza a altas velocidades y precisión en cada curva.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="badge">Volkswagen Sport Club</div>
+        <p>Diseño web profesional para aficionados a los deportivos VW. Inspirado en el rendimiento, la innovación y la elegancia alemana.</p>
+    </footer>
+</body>
+</html>
